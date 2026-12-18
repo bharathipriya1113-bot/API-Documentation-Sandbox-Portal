@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation | Developer Portal</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #101a35, #30245c, #174d70);
+            min-height: 100vh;
+            color: #263451;
+        }
+
+        .container { max-width: 1100px; margin: auto; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .header h1 { margin-bottom: 8px; font-size: 30px; }
+        .header p { color: #cbd5f5; }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            background: #ffffff20;
+            border: 1px solid #ffffff50;
+        }
+
+        .intro {
+            background: linear-gradient(120deg, #6847d8, #2878c8, #14a9b5);
+            color: white;
+            padding: 25px;
+            border-radius: 17px;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 30px #0003;
+        }
+
+        .intro h2 { margin-top: 0; }
+        .intro p { color: #eef7ff; line-height: 1.6; }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 17px;
+            margin-bottom: 22px;
+            box-shadow: 0 10px 30px #0002;
+        }
+
+        .panel h2 { color: #30245c; margin-top: 0; }
+
+        .endpoint {
+            padding: 20px;
+            margin: 17px 0;
+            background: linear-gradient(120deg, #f4f2ff, #effaff);
+            border: 1px solid #e5e6f5;
+            border-left: 5px solid #7655db;
+            border-radius: 12px;
+        }
+
+        .endpoint p { color: #53617c; line-height: 1.5; }
+
+        .method {
+            display: inline-block;
+            font-weight: bold;
+            padding: 7px 12px;
+            border-radius: 7px;
+        }
+
+        .get { background: #dff8eb; color: #13804a !important; }
+        .post { background: #e2edff; color: #2465c5 !important; }
+        .put { background: #fff0d7; color: #a66a0a !important; }
+        .delete { background: #ffe5e8; color: #c52d48 !important; }
+
+        pre {
+            background: #101a30;
+            color: #8ff0b0;
+            padding: 17px;
+            border-radius: 10px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        .note {
+            background: #eafaff;
+            border-left: 4px solid #13a8bb;
+            padding: 12px 15px;
+            border-radius: 8px;
+            color: #386578;
+        }
+
+        .status-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .status-table th {
+            background: linear-gradient(120deg, #30245c, #2878c8);
+            color: white;
+            padding: 13px;
+            text-align: left;
+        }
+
+        .status-table td {
+            padding: 13px;
+            border-bottom: 1px solid #e7eaf2;
+            color: #53617c;
+        }
+
+        .status-table tr:hover { background: #f4f6ff; }
+        .table-wrapper { overflow-x: auto; }
+
+        .empty {
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+            background: #f4f6ff;
+            border-radius: 10px;
+        }
+
+        @media(max-width: 650px) {
+            body { padding: 15px; }
+            .panel { padding: 17px; }
+            .header h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>API Documentation</h1>
+            <p>Complete REST API Reference for Developers</p>
+        </div>
+        <a href="/dashboard" class="back">← Main Dashboard</a>
+    </div>
+
+    <div class="intro">
+        <h2>Developer API Guide</h2>
+        <p>
+            Welcome to the API Documentation Portal.
+            Explore available endpoints, HTTP methods,
+            request parameters and response formats.
+        </p>
+        <p><strong>Base URL:</strong> http://127.0.0.1:5000</p>
+        <p><strong>Format:</strong> JSON | <strong>Protocol:</strong> REST</p>
+    </div>
+
+    <!-- Existing APIs -->
+
+    <div class="panel">
+        <h2>1. Health Check API</h2>
+
+        <div class="endpoint">
+            <p class="method get">GET /api/health</p>
+            <p><strong>Description:</strong> Checks whether the backend server is running.</p>
+            <p><strong>Request Body:</strong> Not required.</p>
+            <p><strong>Success Status:</strong> 200 OK</p>
+
+            <pre>{
+    "status": "success",
+    "message": "API Documentation and Sandbox Portal is Running!"
+}</pre>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>2. Sandbox Items API</h2>
+
+        <div class="endpoint">
+            <p class="method get">GET /api/sandbox/items</p>
+            <p><strong>Description:</strong> Retrieves all sandbox items.</p>
+            <p><strong>Request Body:</strong> Not required.</p>
+            <p><strong>Success Status:</strong> 200 OK</p>
+            <pre>{
+    "status": "success",
+    "items": [
+        {
+            "id": 1,
+            "name": "Sample API",
+            "description": "Sample description"
+        }
+    ]
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <p class="method post">POST /api/sandbox/items</p>
+            <p><strong>Description:</strong> Creates a new sandbox item.</p>
+            <p><strong>Request Body:</strong></p>
+            <pre>{
+    "name": "Sample API",
+    "description": "Sample description"
+}</pre>
+            <p><strong>Success Status:</strong> 201 Created</p>
+        </div>
+
+        <div class="endpoint">
+            <p class="method put">PUT /api/sandbox/items/{id}</p>
+            <p><strong>Description:</strong> Updates an existing sandbox item.</p>
+            <p><strong>Path Parameter:</strong> id - Item ID.</p>
+            <p><strong>Success Status:</strong> 200 OK</p>
+        </div>
+
+        <div class="endpoint">
+            <p class="method delete">DELETE /api/sandbox/items/{id}</p>
+            <p><strong>Description:</strong> Deletes an existing sandbox item.</p>
+            <p><strong>Path Parameter:</strong> id - Item ID.</p>
+            <p><strong>Request Body:</strong> Not required.</p>
+            <p><strong>Success Status:</strong> 200 OK</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>3. Authentication APIs</h2>
+
+        <div class="endpoint">
+            <p class="method post">POST /register</p>
+            <p><strong>Description:</strong> Registers a new user account.</p>
+            <p><strong>Parameters:</strong> name, email, password.</p>
+        </div>
+
+        <div class="endpoint">
+            <p class="method post">POST /login</p>
+            <p><strong>Description:</strong> Authenticates a registered user.</p>
+            <p><strong>Parameters:</strong> email, password.</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Admin Documentation -->
+
+    <div class="panel">
+        <h2>4. Additional API Documentation</h2>
+
+        <p>API details added by the administrator.</p>
+
+        {% if api_docs %}
+
+            {% for api in api_docs %}
+
+            <div class="endpoint">
+
+                <h3>{{ api.title }}</h3>
+
+                <p class="method {{ api.method|lower }}">
+                    {{ api.method }} {{ api.endpoint }}
+                </p>
+
+                <p>
+                    <strong>Description:</strong>
+                    {{ api.description or 'Not provided' }}
+                </p>
+
+                <p>
+                    <strong>Parameters:</strong>
+                    {{ api.parameters or 'None' }}
+                </p>
+
+                <p>
+                    <strong>Response Format:</strong>
+                    {{ api.response_format or 'JSON' }}
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No additional API documentation available.
+            </div>
+
+        {% endif %}
+    </div>
+
+    <!-- HTTP Status Codes -->
+
+    <div class="panel">
+        <h2>5. HTTP Status Codes</h2>
+
+        <div class="table-wrapper">
+            <table class="status-table">
+                <thead>
+                    <tr>
+                        <th>Status Code</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>200</td><td>OK</td><td>Request successful.</td></tr>
+                    <tr><td>201</td><td>Created</td><td>Resource created successfully.</td></tr>
+                    <tr><td>400</td><td>Bad Request</td><td>Invalid request data.</td></tr>
+                    <tr><td>401</td><td>Unauthorized</td><td>Authentication required.</td></tr>
+                    <tr><td>403</td><td>Forbidden</td><td>Access is not allowed.</td></tr>
+                    <tr><td>404</td><td>Not Found</td><td>Requested resource not found.</td></tr>
+                    <tr><td>500</td><td>Server Error</td><td>Internal server error.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

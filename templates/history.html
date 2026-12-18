@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request History | Developer Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #101a35, #30245c, #174d70);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+            font-size: 29px;
+        }
+
+        .header p {
+            color: #cbd5f5;
+        }
+
+        .back {
+            text-decoration: none;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            background: #ffffff20;
+            border: 1px solid #ffffff50;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px #0003;
+        }
+
+        .panel h2 {
+            color: #282b59;
+            margin-top: 0;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .count {
+            color: #66718a;
+            background: #f0edff;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        button {
+            background: linear-gradient(135deg, #6847d8, #328bd9);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(135deg, #30245c, #2878c8);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e9edf5;
+            color: #47536d;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+            max-width: 300px;
+        }
+
+        tbody tr:hover {
+            background: #f4f6ff;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #e1f8eb;
+            color: #16834a;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #7a8499;
+        }
+
+        @media(max-width: 650px) {
+            body {
+                padding: 15px;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Request History</h1>
+            <p>Monitor your previous API requests and responses.</p>
+        </div>
+
+        <a class="back" href="/dashboard">← Main Dashboard</a>
+    </div>
+
+    <div class="panel">
+
+        <div class="toolbar">
+            <div>
+                <h2>API Request Records</h2>
+                <span class="count" id="recordCount">Total Requests: 0</span>
+            </div>
+
+            <button onclick="loadHistory()">↻ Refresh History</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Status</th>
+                        <th>Response</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTable">
+                    <tr>
+                        <td colspan="6" class="empty">Loading history...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+async function loadHistory() {
+
+    const table = document.getElementById("historyTable");
+    const count = document.getElementById("recordCount");
+
+    table.innerHTML = "<tr><td colspan='6' class='empty'>Loading history...</td></tr>";
+
+    try {
+
+        const response = await fetch("/api/history");
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const records = await response.json();
+
+        table.innerHTML = "";
+
+        if (!Array.isArray(records) || records.length === 0) {
+            count.textContent = "Total Requests: 0";
+            table.innerHTML =
+                "<tr><td colspan='6' class='empty'>No request history found.</td></tr>";
+            return;
+        }
+
+        count.textContent = "Total Requests: " + records.length;
+
+        records.forEach(record => {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                record.id,
+                record.method,
+                record.endpoint,
+                record.status,
+                record.response,
+                record.created_at
+            ];
+
+            values.forEach((value, index) => {
+
+                const cell = document.createElement("td");
+
+                if (index === 3) {
+                    const badge = document.createElement("span");
+                    badge.className = "status";
+                    badge.textContent = value ?? "";
+                    cell.appendChild(badge);
+                } else {
+                    cell.textContent = value ?? "";
+                }
+
+                row.appendChild(cell);
+
+            });
+
+            table.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        count.textContent = "Unable to load records";
+
+        table.innerHTML =
+            "<tr><td colspan='6' class='empty'>Unable to load history: "
+            + error.message + "</td></tr>";
+
+    }
+
+}
+
+loadHistory();
+
+</script>
+
+</body>
+</html>

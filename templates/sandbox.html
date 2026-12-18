@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Sandbox | Developer Portal</title>
+
+    
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #101a35, #30245c, #174d70);
+            min-height: 100vh;
+            color: #17233e;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .topbar p {
+            color: #cbd5f5;
+            margin-bottom: 0;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            background: #ffffff20;
+            border: 1px solid #ffffff50;
+            padding: 11px 18px;
+            border-radius: 10px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 35px #0003;
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            color: #282b59;
+        }
+
+        .subtitle {
+            color: #78829a;
+            margin-top: -8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #34415e;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce2ef;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            background: #f8faff;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #7655db;
+            box-shadow: 0 0 0 3px #7655db20;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(135deg, #6847d8, #328bd9);
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px #6847d855;
+        }
+
+        .secondary {
+            background: linear-gradient(135deg, #087e9e, #18b7bb);
+        }
+
+        .response {
+            background: #101a30;
+            color: #8ff0b0;
+            padding: 20px;
+            border-radius: 12px;
+            min-height: 100px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .item {
+            background: linear-gradient(135deg, #f0f3ff, #e8faff);
+            padding: 18px;
+            border-radius: 13px;
+            border-left: 5px solid #7655db;
+        }
+
+        .item strong {
+            color: #332b70;
+            font-size: 16px;
+        }
+
+        .item p {
+            color: #66718a;
+            overflow-wrap: anywhere;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e9e3ff;
+            color: #6543c7;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 650px) {
+            body {
+                padding: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <div>
+            <h1>API Sandbox</h1>
+            <p>Test, execute and monitor your API requests.</p>
+        </div>
+
+        <a class="back" href="/dashboard">← Dashboard</a>
+    </div>
+
+    <div class="panel">
+        <span class="tag">API TESTING ENVIRONMENT</span>
+        <h2>Request Configuration</h2>
+        <p class="subtitle">Choose an HTTP method and configure your request.</p>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Select API Method</label>
+                <select id="method">
+                    <option value="GET">GET - Read Data</option>
+                    <option value="POST">POST - Create Data</option>
+                    <option value="PUT">PUT - Update Data</option>
+                    <option value="DELETE">DELETE - Delete Data</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Item ID (PUT / DELETE)</label>
+                <input type="number" id="itemId" placeholder="Enter item ID">
+            </div>
+
+            <div class="field">
+                <label>Item Name</label>
+                <input type="text" id="name" placeholder="Enter item name">
+            </div>
+
+            <div class="field">
+                <label>Description</label>
+                <textarea id="description" placeholder="Enter item description"></textarea>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button onclick="sendRequest()">▶ Send Request</button>
+            <button class="secondary" onclick="loadItems()">↻ View All Items</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>API Response</h2>
+        <p class="subtitle">Your API response and HTTP status will appear here.</p>
+        <pre id="response" class="response">Waiting for API request...</pre>
+    </div>
+
+    <div class="panel">
+        <h2>Sandbox Items</h2>
+        <p class="subtitle">All items currently available in the sandbox.</p>
+        <div id="items" class="items-grid">
+            Loading items...
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+// CSRF Protection Helper
+async function fetch(url, options = {}) {
+
+    const token = document.querySelector(
+        'meta[name="csrf-token"]'
+    ).content;
+
+    const headers = new Headers(options.headers || {});
+
+    headers.set("X-CSRFToken", token);
+
+    return fetch(url, {
+        ...options,
+        headers: headers
+    });
+}
+
+const API_URL = "/api/sandbox/items";
+
+// Send API Request
+async function sendRequest() {
+
+    const method = document.getElementById("method").value;
+    const id = document.getElementById("itemId").value;
+    const name = document.getElementById("name").value.trim();
+    const description = document.getElementById("description").value;
+
+    let url = API_URL;
+
+    const options = {
+        method: method,
+        headers: {
+            "Content-Type": "application/json"
+        }
+    };
+
+    if (method === "PUT" || method === "DELETE") {
+
+        if (!id) {
+            alert("Please enter Item ID");
+            return;
+        }
+
+        url += "/" + id;
+    }
+
+    if (method === "POST" || method === "PUT") {
+
+        if (!name) {
+            alert("Please enter Item Name");
+            return;
+        }
+
+        options.body = JSON.stringify({
+            name: name,
+            description: description
+        });
+    }
+
+    try {
+
+        const response = await fetch(url, options);
+        const result = await response.json();
+
+        document.getElementById("response").textContent =
+            "HTTP Status: " + response.status + "\n\n" +
+            JSON.stringify(result, null, 2);
+
+        // Save Request History with CSRF Protection
+        await fetch("/api/history", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                method: method,
+                endpoint: url,
+                status: response.status,
+                response: JSON.stringify(result)
+            })
+        });
+
+        await loadItems();
+
+    } catch (error) {
+
+        document.getElementById("response").textContent =
+            "Error: " + error.message;
+    }
+}
+
+// Load All Sandbox Items
+async function loadItems() {
+
+    try {
+
+        const response = await fetch(API_URL);
+        const result = await response.json();
+
+        const itemsDiv = document.getElementById("items");
+
+        itemsDiv.innerHTML = "";
+
+        if (!result.items || result.items.length === 0) {
+
+            itemsDiv.textContent = "No sandbox items found.";
+            return;
+        }
+
+        result.items.forEach(item => {
+
+            const div = document.createElement("div");
+
+            div.className = "item";
+
+            const heading = document.createElement("strong");
+
+            heading.textContent = "ID: " + item.id + " - " + item.name;
+
+            const paragraph = document.createElement("p");
+
+            paragraph.textContent = item.description || "No description";
+
+            div.appendChild(heading);
+            div.appendChild(paragraph);
+
+            itemsDiv.appendChild(div);
+        });
+
+    } catch (error) {
+
+        document.getElementById("items").textContent =
+            "Unable to load items: " + error.message;
+    }
+}
+
+// Initial Load
+loadItems();
+
+</script>
+
+</body>
+</html>

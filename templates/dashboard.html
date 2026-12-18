@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Dashboard | API Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5fb;
+            color: #202b45;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 28px 18px;
+            background: linear-gradient(180deg, #111a35, #292052);
+            color: white;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            margin: 0 0 35px 10px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            color: #a9a8c7;
+            font-size: 11px;
+            font-weight: bold;
+            margin: 20px 10px 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 14px;
+            margin: 7px 0;
+            border-radius: 9px;
+            text-decoration: none;
+            color: #d9d8ed;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: linear-gradient(90deg, #7049dc, #258db5);
+            color: white;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 30px;
+            left: 18px;
+            right: 18px;
+            background: #ffffff17;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            color: #192342;
+        }
+
+        .topbar p {
+            color: #8991a6;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 10px 17px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #18264b0c;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            font-weight: bold;
+            background: linear-gradient(135deg, #7049dc, #159bb9);
+        }
+
+        .profile-name {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .profile-role {
+            font-size: 12px;
+            color: #8a91a5;
+            margin-top: 4px;
+        }
+
+        .welcome {
+            padding: 38px;
+            border-radius: 18px;
+            color: white;
+            background: linear-gradient(120deg, #292052, #6541c9, #168eae);
+            box-shadow: 0 10px 25px #4b3c8b25;
+            margin-bottom: 32px;
+        }
+
+        .welcome-label {
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            color: #dcd5ff;
+            margin-bottom: 15px;
+        }
+
+        .welcome h2 {
+            font-size: 29px;
+            margin-bottom: 13px;
+        }
+
+        .welcome p {
+            max-width: 750px;
+            line-height: 1.8;
+            color: #eeeaff;
+            font-size: 14px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            font-size: 22px;
+        }
+
+        .section-heading p {
+            font-size: 13px;
+            color: #8a91a5;
+            margin-top: 6px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 20px #18264b0b;
+            border: 1px solid #edf0f7;
+            transition: 0.3s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px #18264b15;
+        }
+
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 13px;
+            font-size: 24px;
+            color: white;
+            background: linear-gradient(135deg, #7049dc, #168eae);
+            margin-bottom: 18px;
+        }
+
+        .tool-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .tool-card p {
+            color: #858da2;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 45px;
+            margin-bottom: 20px;
+        }
+
+        .tool-card a {
+            display: inline-block;
+            text-decoration: none;
+            color: #6845cf;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .tool-card a:hover {
+            color: #168eae;
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding: 20px;
+            text-align: center;
+            color: #969db0;
+            font-size: 12px;
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+                padding: 25px;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logout {
+                position: static;
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">API PORTAL.</div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link active">⌂ Dashboard</a>
+        <a href="{{ url_for('documentation') }}" class="nav-link">▤ Documentation</a>
+        <a href="{{ url_for('explorer') }}" class="nav-link">⌕ API Explorer</a>
+        <a href="{{ url_for('sandbox') }}" class="nav-link">⚙ Sandbox Testing</a>
+        <a href="{{ url_for('history') }}" class="nav-link">◷ Request History</a>
+
+        {% if session.get('user_role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="nav-link">♙ Admin Dashboard</a>
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}" class="nav-link logout">⇥ Logout</a>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Developer Dashboard</h1>
+                <p>API Documentation and Sandbox Portal</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">D</div>
+                <div>
+                    <div class="profile-name">Developer</div>
+                    <div class="profile-role">Developer Account</div>
+                </div>
+            </div>
+        </div>
+
+        <section class="welcome">
+            <div class="welcome-label">✦ DEVELOPER PORTAL</div>
+
+            <h2>Welcome to Developer Portal!</h2>
+
+            <p>
+                Explore, test and manage REST APIs in one place.
+                Use the developer tools to understand API endpoints,
+                execute requests, test CRUD operations and monitor
+                API activities through a single platform.
+            </p>
+        </section>
+
+        <div class="section-heading">
+            <div>
+                <h2>Developer Tools</h2>
+                <p>Explore your workspace</p>
+            </div>
+        </div>
+
+        <section class="tools-grid">
+
+            <div class="tool-card">
+                <div class="tool-icon">▤</div>
+                <h3>API Documentation</h3>
+                <p>
+                    Explore API endpoints, HTTP methods, request
+                    parameters and response formats.
+                </p>
+                <a href="{{ url_for('documentation') }}">Explore Docs →</a>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">⌕</div>
+                <h3>API Explorer</h3>
+                <p>
+                    Execute GET, POST, PUT and DELETE requests
+                    and inspect API responses.
+                </p>
+                <a href="{{ url_for('explorer') }}">Open Explorer →</a>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">⚙</div>
+                <h3>Sandbox Testing</h3>
+                <p>
+                    Test CRUD operations using sample data in
+                    an isolated testing environment.
+                </p>
+                <a href="{{ url_for('sandbox') }}">Open Sandbox →</a>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">◷</div>
+                <h3>Request History</h3>
+                <p>
+                    View previous API requests, response details
+                    and HTTP status codes.
+                </p>
+                <a href="{{ url_for('history') }}">View History →</a>
+            </div>
+
+            {% if session.get('user_role') == 'admin' %}
+            <div class="tool-card">
+                <div class="tool-icon">♙</div>
+                <h3>Admin Dashboard</h3>
+                <p>
+                    Monitor platform statistics, registered users
+                    and API request activities.
+                </p>
+                <a href="{{ url_for('admin') }}">Manage Portal →</a>
+            </div>
+            {% endif %}
+
+        </section>
+
+        <div class="footer">
+            API Documentation & Sandbox Portal | Developer Workspace
+        </div>
+
+    </main>
+
+</body>
+</html>

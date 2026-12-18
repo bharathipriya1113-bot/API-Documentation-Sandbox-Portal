@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Explorer | API Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f3fc;
+    color: #29264d;
+}
+
+header {
+    background: linear-gradient(110deg, #30245e, #6854d8, #a653d0);
+    color: white;
+    padding: 28px;
+}
+
+header h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #e8e2ff;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #e2e1f0;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+    color: #43347d;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+select, input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd9ef;
+    border-radius: 8px;
+    background: #fbfaff;
+    font-size: 14px;
+    outline: none;
+}
+
+select:focus, input:focus, textarea:focus {
+    border-color: #7958dc;
+}
+
+textarea {
+    resize: vertical;
+    font-family: Consolas, monospace;
+}
+
+button {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: linear-gradient(90deg, #6953d6, #a14ed0);
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.response-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#status {
+    background: #eee9ff;
+    color: #684ac5;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+pre {
+    background: #19182f;
+    color: #9cf5c5;
+    padding: 20px;
+    border-radius: 10px;
+    min-height: 180px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+}
+
+.back {
+    display: inline-block;
+    margin: 15px 0 30px;
+    color: #7255cc;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.method-info {
+    color: #77738e;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 22px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚡ API Explorer</h1>
+    <p>Explore, execute and monitor REST API requests.</p>
+</header>
+
+<div class="container">
+
+    <section class="panel">
+
+        <h2>Request Configuration</h2>
+
+        <label>HTTP Method</label>
+        <select id="method">
+            <option value="GET">GET - Read Data</option>
+            <option value="POST">POST - Create Data</option>
+            <option value="PUT">PUT - Update Data</option>
+            <option value="DELETE">DELETE - Delete Data</option>
+        </select>
+
+        <label>API Endpoint</label>
+        <select id="endpoint">
+            <option value="/api/health">Health Check</option>
+            <option value="/api/sandbox/items">Sandbox Items</option>
+        </select>
+
+        <label>Item ID (For PUT and DELETE)</label>
+        <input type="number" id="itemId" placeholder="Enter Item ID">
+
+        <label>Request Body (JSON)</label>
+        <textarea id="requestBody" rows="7">{
+    "name": "Explorer Test",
+    "description": "Testing through API Explorer"
+}</textarea>
+
+        <p class="method-info">
+            Select an HTTP method and endpoint to execute your API request.
+        </p>
+
+        <button onclick="sendRequest()">▶ Send API Request</button>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="response-header">
+            <h2>API Response</h2>
+            <span id="status">Waiting for request</span>
+        </div>
+
+        <pre id="response">Your API response will appear here...</pre>
+
+    </section>
+
+    <a class="back" href="/dashboard">← Back to Main Dashboard</a>
+
+</div>
+
+<script>
+
+async function sendRequest() {
+
+    const method = document.getElementById("method").value;
+    const endpoint = document.getElementById("endpoint").value;
+    const id = document.getElementById("itemId").value;
+
+    let url = endpoint;
+
+    if (endpoint === "/api/sandbox/items" &&
+        (method === "PUT" || method === "DELETE")) {
+
+        if (!id) {
+            alert("Please enter Item ID");
+            return;
+        }
+
+        url += "/" + id;
+    }
+
+    const options = {
+        method: method,
+        headers: {
+            "Content-Type": "application/json"
+        }
+    };
+
+    if (method === "POST" || method === "PUT") {
+
+        try {
+            options.body = JSON.stringify(
+                JSON.parse(document.getElementById("requestBody").value)
+            );
+        } catch (error) {
+            alert("Invalid JSON format");
+            return;
+        }
+    }
+
+    const responseBox = document.getElementById("response");
+    const statusBox = document.getElementById("status");
+
+    responseBox.textContent = "Sending request...";
+    statusBox.textContent = "Processing...";
+
+    try {
+
+        const response = await fetch(url, options);
+        const responseText = await response.text();
+
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch {
+            result = { response: responseText };
+        }
+
+        statusBox.textContent =
+            "HTTP Status: " + response.status;
+
+        statusBox.style.background =
+            response.ok ? "#dcfce7" : "#fee2e2";
+
+        statusBox.style.color =
+            response.ok ? "#15803d" : "#b91c1c";
+
+        responseBox.textContent =
+            JSON.stringify(result, null, 2);
+
+        // Save request to History
+        await fetch("/api/history", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                method: method,
+                endpoint: url,
+                status: response.status,
+                response: JSON.stringify(result)
+            })
+        });
+
+    } catch (error) {
+
+        statusBox.textContent = "Request Failed";
+        responseBox.textContent = error.message;
+
+    }
+}
+
+</script>
+
+</body>
+</html>
